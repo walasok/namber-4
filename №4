@@ -1,0 +1,75 @@
+using System;
+struct Driver
+{
+    public string Name;
+    public int Years;
+
+    public void Print()
+    {
+        Console.WriteLine($"Водитель:{Name}, стаж:{Years} лет");
+    }
+}
+    
+
+class Car
+{
+    public string Model;
+    public Driver Driver;
+    public Car(string model, Driver driver)
+    {
+        Model = model;
+        Driver = driver;
+    }
+    public void Drive()
+    {
+        Console.WriteLine("Машина едет");
+    }
+    public void Drive(int speed)
+    {
+        Console.WriteLine("Машина едет со скоростью " + speed);
+        Driver.Print();
+    }
+}
+class Tesla : Car
+{
+
+    public Tesla(string model, Driver driver) : base(model, driver)
+    {
+    }
+}
+class Dodge : Car
+{
+
+    public Dodge(string model, Driver driver) : base(model, driver)
+    {
+    }
+}
+class Printer
+{
+    public static void Print<T>(T data)
+    {
+        Console.WriteLine(data);
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        Driver driver1 = new Driver { Name = "Биба" , Years = 10 };
+        Driver driver2 = new Driver { Name = "Боба", Years = 7 };
+        Tesla tesla = new Tesla("Tesla", driver1);
+        Dodge dodge = new Dodge("Dodge", driver2);
+        tesla.Drive();
+        tesla.Drive(120);
+        Printer.Print(tesla);
+        Console.WriteLine(" ");
+       
+        dodge.Drive();
+        dodge.Drive(240);
+        Printer.Print(dodge);
+        
+        
+
+        
+    }
+}
